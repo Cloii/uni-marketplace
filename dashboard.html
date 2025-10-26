@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - UniThrift</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav">
+            <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
+            <nav class="nav-links">
+                <a href="#">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search books, uniforms...">
+            </div>
+            <div class="icons">
+                <i class="fas fa-bell" id="notifications"></i>
+                <i class="fas fa-user" id="profile-link"></i>
+            </div>
+        </div>
+    </header>
+    
+    <main class="dashboard">
+        <section class="hero">
+            <h1>Your Feed</h1>
+            <p>Discover thrifted gems from campus sellers</p>
+        </section>
+        
+        <section class="feed">
+            <div class="feed-header">
+                <div class="section-tabs">
+                    <button class="tab-btn active">New Arrivals</button>
+                    <button class="tab-btn">Top Sellers</button>
+                </div>
+                <div class="category-menu">
+                    <label for="category-select">Category:</label>
+                    <select id="category-select">
+                        <option value="all">All</option>
+                        <option value="books">Books</option>
+                        <option value="uniforms">Uniforms</option>
+                        <option value="electronics">Electronics</option>
+                    </select>
+                </div>
+            </div>
+            <div class="cards-grid" id="feed-grid">
+                <!-- JS populates -->
+            </div>
+        </section>
+        
+        <!-- Floating Action Button for Mobile -->
+        <button class="fab" onclick="window.location='create-listing.html'">
+            <i class="fas fa-plus"></i> Create Listing
+        </button>
+    </main>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dell 7850 - UniThrift</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Reusable Nav Snippet (unchanged—keeps the flow tight) -->
+    <header class="header">
+        <div class="nav">
+            <img src="images/logo.svg" alt="UniThrift Logo" class="logo">
+            <nav class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="profile.html">Profile</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search listings...">
+            </div>
+            <div class="icons">
+                <i class="fas fa-bell" id="notifications"></i>
+                <i class="fas fa-user" id="profile-link"></i>
+            </div>
+        </div>
+    </header>
+    
+    <main class="product-container">
+        <div class="left-column">
+            <img class="active" data-image="main" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&h=600&fit=crop" alt="Dell 7850 Laptop">
+            <!-- Thumbs for swap -->
+            <div class="thumbs">
+                <img src="https://images.unsplash.com/photo-1497636142637-6c1a4e3a8e68?w=100&h=100&fit=crop" alt="Front view" data-image="https://images.unsplash.com/photo-1497636142637-6c1a4e3a8e68?w=800&h=600&fit=crop">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&h=100&fit=crop" alt="Side view" data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=600&fit=crop">
+                <img src="https://images.unsplash.com/photo-1498093442254-9a7a3f9b5f0f?w=100&h=100&fit=crop" alt="Keyboard closeup" data-image="https://images.unsplash.com/photo-1498093442254-9a7a3f9b5f0f?w=800&h=600&fit=crop">
+            </div>
+        </div>
+        
+        <div class="right-column">
+            <div class="product-description">
+                <span class="category">Electronics</span>
+                <h1>Dell 7850 Laptop</h1>
+                <p>Lightly used, i7 processor, 16GB RAM. Perfect for late-night coding sessions. Includes charger. Pickup at dorm C.</p>
+                <small class="date-listed">Listed on October 18, 2025</small>
+            </div>
+            
+            <!-- Seller Section (unchanged—trust anchor stays) -->
+            <div class="seller-section">
+                <div class="seller-info">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="Seller avatar" class="seller-avatar">
+                    <div class="seller-details">
+                        <h3>Sold by Alex Kim</h3>
+                        <div class="seller-rating">
+                            <div class="stars">
+                                <i class="fa fa-star checked"></i>
+                                <i class="fa fa-star checked"></i>
+                                <i class="fa fa-star checked"></i>
+                                <i class="fa fa-star checked"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <span>4.2/5 (12 transactions)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-price">
+                <span>$450</span>
+                <button class="buy-btn" onclick="initiateTransaction()">Contact Seller</button>
+            </div>
+        </div>
+    </main>
+    <script src="js/product.js"></script>
+</body>
+</html>

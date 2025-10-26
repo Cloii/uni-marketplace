@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Listing - UniThrift</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/create.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Reusable Nav Snippet (Tuned for Create Context) -->
+    <header class="header">
+        <div class="nav">
+            <img src="images/logo.svg" alt="UniThrift Logo" class="logo">
+            <nav class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search your listings...">
+            </div>
+            <div class="icons">
+                <i class="fas fa-bell" id="notifications"></i>
+                <i class="fas fa-user" id="profile-link"></i>
+            </div>
+        </div>
+    </header>
+    
+    <main class="create-container">
+        <h1>Create a Listing</h1>
+        <form id="listing-form">
+            <div class="input-group">
+                <label for="title">Item Title</label>
+                <input type="text" id="title" placeholder="e.g., Calculus Textbook" required>
+            </div>
+            <div class="input-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select</option>
+                    <option>Books</option>
+                    <option>Uniforms</option>
+                    <option>Electronics</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="price">Price</label>
+                <input type="number" id="price" placeholder="$0" required>
+            </div>
+            <div class="input-group">
+                <label for="description">Description</label>
+                <textarea id="description" placeholder="Condition, details, pickup location..." required></textarea>
+            </div>
+            <div class="input-group">
+                <label for="images">Upload Images</label>
+                <input type="file" id="images" accept="image/*" multiple>
+                <div id="image-preview"></div>
+            </div>
+            <button type="submit" class="submit-btn">Post Listing</button>
+        </form>
+    </main>
+    <script src="js/create.js"></script>
+</body>
+</html>

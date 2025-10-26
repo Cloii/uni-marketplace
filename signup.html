@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - UniThrift</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <main class="auth-container">
+        <div class="auth-card">
+            <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
+            <h1>Join the Thrift</h1>
+            <p>Create an account with your uni email to start buying, selling, and saving.</p>
+            
+            <!-- Google/Uni OAuth stub -->
+            <button class="oauth-btn google">Continue with Google (Uni Verified)</button>
+            
+            <form id="signup-form">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="e.g., Jane Doe" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">University Email</label>
+                    <input type="email" id="email" placeholder="Your UB email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a strong password" required>
+                </div>
+                <div class="input-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Repeat password" required>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+            
+            <p class="login-link">Already have an account? <a href="login.html">Sign In</a></p>
+        </div>
+    </main>
+    <script src="js/auth.js"></script>
+</body>
+</html>

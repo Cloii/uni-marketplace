@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - UniThrift</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Reusable Nav Snippet (Tuned: Search "Search...") -->
+    <header class="header">
+        <div class="nav">
+            <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
+            <nav class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="profile.html">Profile</a>
+                <a href="about.html">About</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search...">
+            </div>
+            <div class="icons">
+                <i class="fas fa-bell" id="notifications"></i>
+                <i class="fas fa-user" id="profile-link"></i>
+            </div>
+        </div>
+    </header>
+    
+    <main class="contact-container">
+        <section class="contact-hero">
+            <h1>Help Us Improve UniThrift</h1>
+            <p>Got ideas for better thrifting? Drop a suggestion—we're all ears (and building fast).</p>
+        </section>
+        
+        <form id="suggestion-form">
+            <div class="input-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="e.g., Jane Doe" required>
+            </div>
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="your@uni.edu" required>
+            </div>
+            <div class="input-group">
+                <label for="suggestion">Suggestion</label>
+                <textarea id="suggestion" placeholder="e.g., Add map pins for dorm pickups..." rows="6" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Suggestion</button>
+        </form>
+    </main>
+    <script src="js/contact.js"></script>
+</body>
+</html>

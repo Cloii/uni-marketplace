@@ -1,0 +1,100 @@
+:root {
+    --primary: #27ae60;
+    --accent: #3498db;
+    --text: #2c3e50;
+    --bg: #f8f9fa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+
+button { font-family: inherit; }
+
+.header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100; /* Cranked for layering */
+    width: 100%; /* Full bleed */
+    display: block !important; /* Nuclear option—overrides hides */
+}
+
+.nav {
+    display: flex !important; /* Ensure flex lives */
+    align-items: center;
+    padding: 1rem 2rem;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 60px; /* Guarantees visibility */
+}
+
+.logo { 
+    width: 50px; 
+    height: auto; 
+    display: block; /* No inline weirdness */
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    flex: 1;
+    min-width: 0; /* Flex shrink friendly */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    white-space: nowrap; /* No wrap drama */
+}
+
+.nav-links a:hover { color: #27ae60; }
+
+.search-bar {
+    flex: 1;
+    position: relative;
+    max-width: 300px;
+    min-width: 200px; /* Prevents collapse */
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 25px;
+    background: #f8f9fa;
+    box-sizing: border-box; /* Contain padding */
+    transition: border-color 0.3s ease;
+}
+
+.search-bar input:focus { border-color: #27ae60; outline: none; }
+
+.search-bar i { 
+    position: absolute; 
+    right: 1rem; 
+    color: #7f8c8d; 
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none; /* No click interference */
+}
+
+.icons { 
+    display: flex; 
+    gap: 1.5rem; 
+    font-size: 1.2rem; 
+    cursor: pointer; 
+    align-items: center;
+}
+
+#profile-link:hover, #notifications:hover { color: #27ae60; }
+
+/* Mobile Flex Wrap */
+@media (max-width: 768px) {
+    .nav { flex-wrap: wrap; padding: 0.75rem 1rem; gap: 1rem; }
+    .nav-links { order: 3; gap: 1rem; flex: none; }
+    .search-bar { order: 2; width: 100%; max-width: none; margin: 0.5rem 0; }
+}

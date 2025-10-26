@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - UniThrift</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Reusable Header (as-is, but placeholder tuned) -->
+    <header class="header">
+        <div class="nav">
+            <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
+            <nav class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search">
+            </div>
+            <div class="icons">
+                <i class="fas fa-bell" id="notifications"></i>
+                <i class="fas fa-user" id="profile-link"></i>
+            </div>
+        </div>
+    </header>
+    
+    <main class="profile">
+        <section class="profile-header">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Profile Pic" class="avatar">
+            <div class="user-info">
+                <h1>Jane Doe</h1>
+                <p>test@youruni.edu</p>
+                <button class="edit-btn">Edit Profile</button>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            <div class="ratings-summary">
+                <h2>Your Rating: 4.2/5</h2>
+                <div class="stars">
+                    <i class="fa fa-star checked"></i>
+                    <i class="fa fa-star checked"></i>
+                    <i class="fa fa-star checked"></i>
+                    <i class="fa fa-star checked"></i>
+                    <i class="fa fa-star"></i>
+                </div>
+                <p>12 reviews | 8 sales | 4 purchases</p>
+            </div>
+        </section>
+        
+        <section class="reviews">
+            <h2>Your Reviews</h2>
+            <div class="reviews-list" id="reviews-list">
+                <!-- JS populates -->
+            </div>
+        </section>
+
+        <section class="my-listings">
+            <h2>My Active Listings</h2>
+            <div class="cards-grid" id="listings-grid">
+                <!-- JS populates -->
+            </div>
+        </section>
+    </main>
+    <script src="js/profile.js"></script>
+</body>
+</html>
