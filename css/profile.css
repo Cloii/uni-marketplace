@@ -250,6 +250,7 @@ small { color: #bdc3c7; font-style: italic; }
     line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -828,5 +829,22 @@ body {
     .edit-listing-btn,
     .remove-btn {
         min-width: 100%; /* Full-width for touch */
+    }
+}
+
+/* Profile Bio Style (subtle under email) */
+.profile-bio {
+    color: #7f8c8d; /* Matches email gray */
+    font-size: 0.95rem; /* Slightly smaller than email */
+    font-style: italic; /* Gentle flair */
+    margin-bottom: 1rem; /* Space before buttons */
+    line-height: 1.4;
+}
+
+/* Mobile: Keep it stacked clean */
+@media (max-width: 768px) {
+    .profile-bio {
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
     }
 }

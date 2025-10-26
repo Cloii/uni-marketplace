@@ -377,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Your existing nav stubs here...
     document.getElementById('notifications')?.addEventListener('click', () => showNotification('No new alerts (Stub)', 'info'));
     document.getElementById('profile-link')?.addEventListener('click', () => showNotification('Edit mode activated!', 'info'));
+    document.getElementById('profile-bio').textContent = currentUser.bio || 'Active thrifter – no bio yet'; // Fallback if empty
 });
 
 // Logout function (owner only)
