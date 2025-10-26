@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About UniThrift</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Reusable Nav Snippet (About Active) -->
+    <header class="header">
+        <div class="nav">
+            <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
+            <nav class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="profile.html">Profile</a>
+                <a href="about.html" class="active">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search...">
+            </div>
+            <div class="icons">
+                <i class="fas fa-bell" id="notifications"></i>
+                <i class="fas fa-user" id="profile-link"></i>
+            </div>
+        </div>
+    </header>
+    
+    <main class="about-container">
+        <section class="hero">
+            <h1>About UniThrift</h1>
+            <p>Turning campus clutter into community treasure—one thrifted textbook at a time.</p>
+        </section>
+        
+        <section class="mission">
+            <div class="mission-card">
+                <h2>Our Mission</h2>
+                <p>UniThrift is your dorm-to-dorm marketplace for second-hand essentials. We make it easy to buy, sell, and swap books, uniforms, gadgets, and more—keeping costs low, waste lower, and trust high. Built by students, for students.</p>
+                <div class="mission-stats">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span>Expected to have 200+ Active Users</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-recycle"></i>
+                        <span>Promoting Sustainable Thrifting</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Campus Access</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="features">
+            <h2>Why UniThrift?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Verified Sellers</h3>
+                    <p>Uni email only—real students, no resellers. Ratings from past trades keep it honest.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Fast Listings</h3>
+                    <p>Snap, upload, post—your item is live in minutes.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Smart Search</h3>
+                    <p>Filter by category or price.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Easy Haggle</h3>
+                    <p>Messenger link—negotiate like you're in the quad, minus the awkwardness.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta">
+            <h2>Ready to Thrift?</h2>
+            <p>Join the swap and save your wallet (and the planet).</p>
+            <button class="cta-btn" onclick="window.location='dashboard.html'">Start Browsing</button>
+        </section>
+    </main>
+    <script src="js/about.js"></script>
+</body>
+</html>

@@ -24,23 +24,27 @@
             </div>
             <div class="icons">
                 <i class="fas fa-bell" id="notifications"></i>
-                <i class="fas fa-user" id="profile-link"></i>
-            </div>
+                <a href="profile.html" aria-label="My Profile">
+        <i class="fas fa-user" id="profile-link"></i>
+    </a>
+</div>
         </div>
     </header>
     
     <main class="profile">
         <section class="profile-header">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Profile Pic" class="avatar">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Profile Pic" class="avatar" id="profile-avatar">
             <div class="user-info">
-                <h1>Jane Doe</h1>
-                <p>test@youruni.edu</p>
-                <button class="edit-btn">Edit Profile</button>
-                <button class="logout-btn" onclick="logout()">Logout</button>
+                <h1 id="profile-name">Lex Cloribel</h1>
+                <p id="profile-email">lex@universityofbohol.edu</p>
+                <div class="owner-actions">
+                    <button class="edit-btn" id="edit-profile-btn">Edit Profile</button>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
             </div>
             <div class="ratings-summary">
-                <h2>Your Rating: 4.2/5</h2>
-                <div class="stars">
+                <h2 id="profile-rating">Your Rating: 4.2/5</h2>
+                <div class="stars" id="profile-stars">
                     <i class="fa fa-star checked"></i>
                     <i class="fa fa-star checked"></i>
                     <i class="fa fa-star checked"></i>
@@ -52,18 +56,99 @@
         </section>
         
         <section class="reviews">
-            <h2>Your Reviews</h2>
+            <h2 id="reviews-header">Your Reviews</h2>
             <div class="reviews-list" id="reviews-list">
                 <!-- JS populates -->
             </div>
         </section>
 
         <section class="my-listings">
-            <h2>My Active Listings</h2>
+            <h2 id="listings-header">My Active Listings</h2>
             <div class="cards-grid" id="listings-grid">
                 <!-- JS populates -->
             </div>
         </section>
+
+        <section class="my-orders">
+            <h2 id="orders-header">My Orders</h2>
+            <div class="cards-grid" id="orders-grid">
+                <!-- JS populates -->
+            </div>
+        </section>
+
+        <!-- Floating Edit Listing Modal -->
+        <div id="editListingModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit Listing</h2>
+                    <span class="close" onclick="closeEditModal()">&times;</span>
+                </div>
+                <form id="editListingForm">
+                    <input type="hidden" id="editListingId" name="id">
+                    <div class="form-group">
+                        <label for="editTitle">Title</label>
+                        <input type="text" id="editTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDescription">Description</label>
+                        <textarea id="editDescription" name="description" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPrice">Price</label>
+                        <input type="text" id="editPrice" name="price" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStatus">Status</label>
+                        <select id="editStatus" name="status" required>
+                            <option value="Active">Active</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Sold">Sold</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">Save Changes</button>
+                        <button type="button" class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- New: Floating Edit Profile Modal -->
+        <div id="editProfileModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit Profile</h2>
+                    <span class="close" onclick="closeProfileModal()">&times;</span>
+                </div>
+                <form id="editProfileForm">
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileBio">Bio (Optional)</label>
+                        <textarea id="profileBio" name="bio" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileAvatar">Profile Picture</label>
+                        <div class="profile-pic-upload">
+                            <img id="profileAvatarPreview" src="" alt="Current Picture" class="avatar-preview">
+                            <input type="file" id="profileAvatar" name="avatar" accept="image/*" style="display: none;">
+                            <button type="button" class="edit-pic-btn" onclick="document.getElementById('profileAvatar').click()">Change Photo</button>
+                            <small>Upload a new image (under 5MB). JPG, PNG, or GIF.</small>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">Save Changes</button>
+                        <button type="button" class="cancel-btn" onclick="closeProfileModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </main>
     <script src="js/profile.js"></script>
 </body>

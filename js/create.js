@@ -29,11 +29,13 @@ document.getElementById('listing-form').addEventListener('submit', (e) => {
     
     // Mock "add" to profile (localStorage for persistence across pages; backend swap later)
     const newListing = {
+        id: Date.now(), // Add unique ID for product-detail lookup
         img: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&h=150&fit=crop', // Default img
         title: title,
         price: `$${price}`,
         status: 'Active',
-        category: category
+        category: category,
+    description: description // Bonus: Save desc for product-detail
     };
     
     let profileListings = JSON.parse(localStorage.getItem('profileListings')) || [];

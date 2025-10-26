@@ -41,6 +41,12 @@
     font-size: 1.1rem;
 }
 
+.owner-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
 .edit-btn {
     padding: 0.75rem 1.5rem; /* Plumper for touch */
     background: var(--primary, #27ae60); /* Thrift green */
@@ -59,7 +65,6 @@
 }
 
 .logout-btn {
-    margin-left: 1rem;
     padding: 0.75rem 1.5rem;
     background: #e74c3c; /* Red for logout */
     color: white;
@@ -175,8 +180,20 @@
 
 small { color: #bdc3c7; font-style: italic; }
 
+/* New: Styles for clickable profile names */
+.profile-link {
+    color: #27ae60;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.profile-link:hover {
+    text-decoration: underline;
+    color: #219a52;
+}
+
 .my-listings {
-    margin-top: 3rem;
+    margin-bottom: 3rem; /* Space before orders */
 }
 
 .my-listings h2 { 
@@ -185,13 +202,15 @@ small { color: #bdc3c7; font-style: italic; }
     font-size: 1.8rem;
 }
 
-.my-listings .cards-grid {
+.my-listings .cards-grid,
+.my-orders .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Wider min for comfort */
     gap: 1.5rem;
 }
 
-.my-listings .card {
+.my-listings .card,
+.my-orders .card {
     background: white;
     border-radius: 16px;
     overflow: hidden;
@@ -201,12 +220,14 @@ small { color: #bdc3c7; font-style: italic; }
     text-align: left; /* Align for readability */
 }
 
-.my-listings .card:hover { 
+.my-listings .card:hover, 
+.my-orders .card:hover { 
     transform: translateY(-8px); 
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15); 
 }
 
-.my-listings .card img { 
+.my-listings .card img, 
+.my-orders .card img { 
     width: 100%; 
     height: 180px; /* Taller for product tease */
     object-fit: cover; 
@@ -214,15 +235,27 @@ small { color: #bdc3c7; font-style: italic; }
     margin-bottom: 1rem;
 }
 
-.my-listings .card h3 { 
+.my-listings .card h3, 
+.my-orders .card h3 { 
     font-size: 1.2rem; 
     color: #2c3e50;
     margin-bottom: 0.5rem;
 }
 
-.my-listings .card p.status {
-    background: #e8f5e8; /* Green badge for active */
-    color: #27ae60;
+/* Brief description display in listings */
+.my-listings .description {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.my-listings .card p.status,
+.my-orders .card p.status {
     padding: 0.25rem 0.75rem;
     border-radius: 20px;
     font-size: 0.85rem;
@@ -230,14 +263,88 @@ small { color: #bdc3c7; font-style: italic; }
     margin-bottom: 0.5rem;
 }
 
-.my-listings .price { 
+.status.active {
+    background: #e8f5e8;
+    color: #27ae60;
+}
+
+.status.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.sold {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.status.received {
+    background: #d4edda;
+    color: #155724;
+}
+
+.my-listings .price, 
+.my-orders .price { 
     color: #27ae60; 
     font-weight: bold; 
     font-size: 1.3rem; 
+    margin-bottom: 0.75rem;
+}
+
+.counterparty-info {
     margin-bottom: 1rem;
+    padding: 0.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.counterparty-info p {
+    margin: 0 0 0.25rem;
+    color: #2c3e50;
+}
+
+.counterparty-stars {
+    display: flex;
+    gap: 0.1rem;
+    color: #f39c12;
+    font-size: 0.85rem;
+}
+
+.my-listings .card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
 }
 
 .my-listings .card button {
+    background: var(--primary, #27ae60);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.my-listings .card button:hover {
+    background: #219a52;
+}
+
+.my-listings .remove-btn {
+    background: #e74c3c; /* Red for danger */
+}
+
+.my-listings .remove-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.my-orders .card button {
     background: var(--primary, #27ae60);
     color: white;
     border: none;
@@ -249,7 +356,297 @@ small { color: #bdc3c7; font-style: italic; }
     transition: background 0.3s ease;
 }
 
-.my-listings .card button:hover { background: #219a52; }
+.my-orders .card button:hover { background: #219a52; }
+
+.completed {
+    color: #28a745;
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-align: center;
+    margin: 0.5rem 0;
+}
+
+.my-orders {
+    margin-top: 3rem;
+}
+
+.my-orders h2 { 
+    color: #2c3e50; 
+    margin-bottom: 1.5rem; 
+    font-size: 1.8rem;
+}
+
+/* Toast Notifications */
+#notifications-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    pointer-events: none; /* Let clicks pass through container */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0; /* Updated: Float right at the top edge for "above" positioning—no extra space */
+}
+
+body {
+    padding-top: 20px; /* New: Subtle buffer to prevent clipping on some devices; adjust or remove as needed */
+}
+
+.toast {
+    background: #2c3e50;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: auto; /* Enable clicks on toast */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast--success {
+    background: #27ae60;
+}
+
+.toast--warning {
+    background: #f39c12;
+}
+
+.toast--error {
+    background: #e74c3c;
+}
+
+.toast--confirm {
+    background: #f39c12; /* Warning yellow for confirms */
+    justify-content: flex-start; /* Align for message + buttons */
+    padding: 1rem 1rem 1rem 1.5rem; /* Extra right space for buttons */
+    min-height: 60px;
+}
+
+.toast span {
+    flex: 1;
+}
+
+.toast-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: 1rem;
+    min-width: 100px; /* Ensures buttons don't squish */
+    justify-content: flex-end;
+}
+
+.confirm-btn-yes {
+    padding: 0.5rem 1rem;
+    background: #e74c3c; /* Matches remove red */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s ease;
+    flex: 1;
+}
+
+.confirm-btn-yes:hover {
+    background: #c0392b;
+}
+
+.confirm-btn-no {
+    padding: 0.5rem 1rem;
+    background: #6c757d; /* Neutral gray */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s ease;
+    flex: 1;
+}
+
+.confirm-btn-no:hover {
+    background: #5a6268;
+}
+
+/* Edit Listing Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Backdrop */
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 0;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    border-radius: 20px 20px 0 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.5rem;
+}
+
+.close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.modal form {
+    padding: 1.5rem;
+}
+
+.modal .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.modal .form-group label {
+    display: block;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.modal .form-group input,
+.modal .form-group textarea,
+.modal .form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.modal .form-group input:focus,
+.modal .form-group textarea:focus,
+.modal .form-group select:focus {
+    outline: none;
+    border-color: var(--primary, #27ae60);
+}
+
+.modal .profile-pic-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.modal .avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #f8f9fa;
+}
+
+.modal .edit-pic-btn {
+    padding: 0.5rem 1.5rem;
+    background: var(--primary, #27ae60);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    font-weight: 500;
+}
+
+.modal .edit-pic-btn:hover {
+    background: #219a52;
+}
+
+.modal .form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+.modal .save-btn,
+.modal .cancel-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.modal .save-btn {
+    background: var(--primary, #27ae60);
+    color: white;
+}
+
+.modal .save-btn:hover {
+    background: #219a52;
+    transform: translateY(-2px);
+}
+
+.modal .cancel-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.modal .cancel-btn:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
 
 /* Responsive: Prioritize mobile flow */
 @media (max-width: 768px) {
@@ -262,11 +659,22 @@ small { color: #bdc3c7; font-style: italic; }
     }
     .ratings-summary { text-align: center; }
     .review-card { flex-direction: column; text-align: center; padding: 1.5rem; }
-    .my-listings .cards-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .my-listings .cards-grid,
+    .my-orders .cards-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .owner-actions { justify-content: center; flex-wrap: wrap; }
+    .toast { width: 95%; font-size: 0.9rem; padding: 0.75rem 1rem; }
+    .counterparty-info { text-align: center; }
+    .my-listings .card-actions {
+        gap: 0.75rem; /* Extra space for thumbs */
+    }
+    .modal-content { margin: 5% auto; width: 95%; }
+    .modal .form-actions { flex-direction: column; }
+    body { padding-top: 10px; } /* Tighter buffer on mobile */
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
-    .my-listings .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .my-listings .cards-grid,
+    .my-orders .cards-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* Profile overrides—ensure header survives */
@@ -276,3 +684,149 @@ small { color: #bdc3c7; font-style: italic; }
 
 /* If listings grid is pushing header up, add this */
 .profile main { margin-top: 0; padding-top: 1rem; } /* Buffer */
+
+
+/* Edit Profile Form Styles */
+.edit-form {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2.5rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.edit-form h1 {
+    color: #2c3e50;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary, #27ae60);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.save-btn {
+    padding: 0.75rem 2rem;
+    background: var(--primary, #27ae60);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.save-btn:hover {
+    background: #219a52;
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    padding: 0.75rem 2rem;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.cancel-btn:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+/* Mobile-friendly */
+@media (max-width: 768px) {
+    .edit-form { padding: 1.5rem; margin: 1rem; }
+    .form-actions { flex-direction: column; }
+}
+
+/* Listing Actions (fix spacing: Gap + margins for breathing room) */
+.listing-actions {
+    display: flex;
+    gap: 0.75rem; /* Key: Separates Edit/Remove without crowding */
+    justify-content: center;
+    margin-top: 1rem;
+    flex-wrap: wrap; /* Graceful on tiny screens */
+}
+
+.edit-listing-btn,
+.remove-btn {
+    flex: 1;
+    min-width: 80px; /* Prevents squish on small devices */
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.edit-listing-btn {
+    background: #3498db; /* Blue for edit */
+    color: white;
+}
+
+.edit-listing-btn:hover {
+    background: #2980b9;
+    transform: translateY(-1px);
+}
+
+.remove-btn {
+    background: #e74c3c; /* Red for remove */
+    color: white;
+}
+
+.remove-btn:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+}
+
+/* Mobile: Stack buttons vertically if cramped */
+@media (max-width: 768px) {
+    .listing-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .edit-listing-btn,
+    .remove-btn {
+        min-width: 100%; /* Full-width for touch */
+    }
+}

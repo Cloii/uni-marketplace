@@ -31,6 +31,7 @@
     padding: 2.5rem;
     border-radius: 20px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    margin-bottom: 3rem;  /* Space before uni section */
 }
 
 .input-group {
@@ -88,8 +89,81 @@ textarea {
     box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
 }
 
+/* New: University Info Section */
+.university-info {
+    background: #f8f9fa;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.university-info h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.university-info p {
+    color: #7f8c8d;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.info-item i {
+    font-size: 2rem;
+    color: #27ae60;
+    margin-bottom: 0.75rem;
+}
+
+.info-item h3 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.info-item p {
+    color: #5a6c7d;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.info-item a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.info-item a:hover {
+    text-decoration: underline;
+}
+
 /* Responsive: Form stacks smooth on mobile */
 @media (max-width: 768px) {
     .contact-hero { padding: 1.5rem; margin-bottom: 2rem; }
     #suggestion-form { padding: 1.5rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .university-info { padding: 1.5rem; }
 }

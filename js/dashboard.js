@@ -1,43 +1,43 @@
 const mockListings = [
     { 
-        img: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=250&fit=crop',
+        img: 'https://pup-assets.imgix.net/onix/images/9780691181318.jpg?w=410&auto=format&fit=max',
         title: 'Calculus Textbook', 
-        price: '$15', 
+        price: 'P450', 
         desc: 'Barely used, 2nd ed. Great condition for finals.',
         category: 'books'
     },
     { 
-        img: 'https://images.unsplash.com/photo-1587014616144-0ad00ac4e351?w=400&h=250&fit=crop',
+        img: 'https://graziamagazine.com/me/wp-content/uploads/sites/16/2024/07/Gym-Shark-UAE-Collection-3.jpg',
         title: 'Gym Uniform Set', 
-        price: '$10', 
+        price: 'P100', 
         desc: 'Size M, clean and ironed. Pickup at dorms.',
         category: 'uniforms'
     },
     { 
-        img: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&h=250&fit=crop',
-        title: 'Wireless Headphones', 
-        price: '$25', 
-        desc: 'Lightly worn, works perfect for lectures.',
-        category: 'electronics'
+        img: 'https://i.ebayimg.com/images/g/HgYAAOSwt0dcJrl1/s-l400.jpg',
+        title: 'used comic books', 
+        price: 'P120', 
+        desc: 'Lightly worn, various titles available.',
+        category: 'books'
     },
     { 
         img: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=250&fit=crop',
         title: 'Biology Notes Bundle', 
-        price: '$8', 
+        price: 'P80', 
         desc: 'Handwritten, color-coded. Ace your midterms!',
         category: 'books'
     },
     { 
-        img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=250&fit=crop',
-        title: 'Lab Coat', 
-        price: '$12', 
-        desc: 'White, size L. Barely stained.',
-        category: 'uniforms'
+        img: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&h=600&fit=crop',
+        title: 'Used laptop', 
+        price: 'P4500', 
+        desc: 'Lightly used, works perfect for lectures.',
+        category: 'electronics'
     },
     { 
         img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=250&fit=crop',
-        title: 'Old iPad', 
-        price: '$50', 
+        title: 'Old Iphone', 
+        price: 'P5200', 
         desc: 'For note-taking, charger included.',
         category: 'electronics'
     }

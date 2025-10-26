@@ -3,16 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UniThrift - Campus Marketplace</title>
+    <title>Login - UniThrift</title>
     <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/auth.css">
 </head>
 <body>
-    <main class="splash-container">
-        <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
-        <h1>UniThrift</h1>
-        <p>Buy, sell, and trade second-hand books, uniforms, and more with your campus crew.</p>
-        <button class="get-started-btn" onclick="window.location='login.html'">Get Started</button>
+    <main class="auth-container">
+        <div class="auth-card">
+            <img src="/assets/images/logo.png" alt="UniThrift Logo" class="logo">
+            <h1>Welcome Back</h1>
+            <p>Sign in with your uni email to start thrifting.</p>
+            
+            <!-- Google/Uni OAuth stub -->
+            <button class="oauth-btn google">Continue with Google (Uni Verified)</button>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="email">University Email</label>
+                    <input type="email" id="email" placeholder="Your UB email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+            
+            <p class="signup-link">New here? <a href="signup.html">Create Account</a></p> <!-- Stub to signup variant -->
+        </div>
     </main>
+    <script src="js/auth.js"></script>
 </body>
 </html>

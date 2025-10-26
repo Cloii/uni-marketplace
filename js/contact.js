@@ -14,9 +14,9 @@ document.getElementById('suggestion-form').addEventListener('submit', (e) => {
     // Stub: "Send" success (log for demo; swap for fetch('/api/suggestions') later)
     console.log('Suggestion submitted:', { name, email, suggestion });
     
-    // Flash success
+    // Flash success 
     const form = document.getElementById('suggestion-form');
-    form.innerHTML = '<p style="text-align: center; color: #27ae60; font-size: 1.2rem; padding: 2rem;">Thanks for the suggestion—we\'ll review it soon! 🎉<br><button onclick="window.location=\'dashboard.html\'">Back to Dashboard</button></p>';
+    form.innerHTML = '<p style="text-align: center; color: #27ae60; font-size: 1.2rem; padding: 2rem;">Thanks for the suggestion—we\'ll review it soon! 🎉</p>';
     
     // Or redirect: window.location = 'dashboard.html';
 });
