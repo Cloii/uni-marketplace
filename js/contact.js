@@ -1,5 +1,5 @@
 // Basic form validation + submit stub (alert for now; email backend later)
-document.getElementById('suggestion-form').addEventListener('submit', (e) => {
+document.getElementById('suggestion-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     
     const name = document.getElementById('name').value.trim();
@@ -11,13 +11,20 @@ document.getElementById('suggestion-form').addEventListener('submit', (e) => {
         return;
     }
     
-    // Stub: "Send" success (log for demo; swap for fetch('/api/suggestions') later)
-    console.log('Suggestion submitted:', { name, email, suggestion });
-    
-    // Flash success 
-    const form = document.getElementById('suggestion-form');
-    form.innerHTML = '<p style="text-align: center; color: #27ae60; font-size: 1.2rem; padding: 2rem;">Thanks for the suggestion—we\'ll review it soon! 🎉</p>';
-    
+    try {
+        await db.collection('suggestions').add({
+            name,
+            email,
+            suggestion,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        // Flash success 
+        const form = document.getElementById('suggestion-form');
+        form.innerHTML = '<p style="text-align: center; color: #27ae60; font-size: 1.2rem; padding: 2rem;">Thanks for the suggestion—we\'ll review it soon! 🎉</p>';
+    } catch (error) {
+        alert('Sorry, we had trouble saving your suggestion. Please try again later.');
+        console.error('Firebase error:', error);
+    }
     // Or redirect: window.location = 'dashboard.html';
 });
 

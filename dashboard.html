@@ -4,62 +4,201 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - UniThrift</title>
+    <meta name="description" content="Discover thrifted gems from campus sellers on UniThrift marketplace">
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/chat.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="header">
-        <div class="nav">
-            <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
-            <nav class="nav-links">
-                <a href="about.html">About</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input type="text" id="search-input" placeholder="Search books, uniforms...">
-            </div>
-            <div class="icons">
-                <i class="fas fa-bell" id="notifications"></i>
-                <i class="fas fa-user" id="profile-link"></i>
-            </div>
+    <!-- Loading screen while checking auth -->
+    <div id="loading-screen" class="loading-screen" role="status" aria-label="Loading dashboard">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading your marketplace...</p>
         </div>
-    </header>
+    </div>
+
+    <!-- Main content (hidden until auth verified) -->
+    <div id="main-content" style="display: none;">
+        <header class="header" role="banner">
+            <div class="nav">
+                <a href="dashboard.html" class="logo-link" aria-label="UniThrift Home">
+                    <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
+                </a>
+                <nav class="nav-links" role="navigation" aria-label="Main navigation">
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </nav>
+                <div class="search-bar">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="text" id="search-input" placeholder="Search books, uniforms, electronics..." 
+                           aria-label="Search listings" autocomplete="off">
+                    <button type="button" id="clear-search" class="clear-search" aria-label="Clear search" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="icons">
+                    <button class="icon-btn" id="notifications" aria-label="Notifications" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notification-count" style="display: none;">0</span>
+                    </button>
+                    <button class="icon-btn" id="chat-link" aria-label="Messages" title="Messages">
+                        <i class="fas fa-comments"></i>
+                    </button>
+                    <button class="icon-btn" id="profile-link" aria-label="Profile" title="Profile">
+                        <img id="profile-avatar" class="avatar-circle" src="assets/images/logo.png" alt="Profile Avatar" style="width:32px;height:32px;object-fit:cover;border-radius:50%;border:none;background:#eee;">
+                        <div id="profile-initials" class="avatar-initials" style="display: none;">AB</div>
+                    </button>
+                    <button class="icon-btn" id="logout-btn" aria-label="Logout" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <main class="dashboard" role="main">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Welcome back, <span id="user-name">Student</span>!</h1>
+                    <p>Discover amazing thrifted gems from campus sellers</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="total-listings">0</span>
+                            <span class="stat-label">Active Listings</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="new-today">0</span>
+                            <span class="stat-label">New Today</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="feed" aria-label="Product listings">
+                <div class="feed-header">
+                    <div class="section-tabs" role="tablist" aria-label="Sort options">
+                        <button class="tab-btn active" data-sort="recent" role="tab" aria-selected="true" aria-controls="feed-grid">
+                            <i class="fas fa-clock"></i>
+                            New Arrivals
+                        </button>
+                        <button class="tab-btn" data-sort="popular" role="tab" aria-selected="false" aria-controls="feed-grid">
+                            <i class="fas fa-fire"></i>
+                            Top Sellers
+                        </button>
+                        <button class="tab-btn" data-sort="price-low" role="tab" aria-selected="false" aria-controls="feed-grid">
+                            <i class="fas fa-sort-amount-down"></i>
+                            Price: Low to High
+                        </button>
+                        <button class="tab-btn" data-sort="price-high" role="tab" aria-selected="false" aria-controls="feed-grid">
+                            <i class="fas fa-sort-amount-up"></i>
+                            Price: High to Low
+                        </button>
+                    </div>
+                    <div class="filter-controls">
+                        <div class="category-menu">
+                            <label for="category-select">Category:</label>
+                            <select id="category-select" aria-label="Filter by category">
+                                <option value="all">All Categories</option>
+                                <option value="books">📚 Books</option>
+                                <option value="uniforms">👔 Uniforms</option>
+                                <option value="electronics">📱 Electronics</option>
+                                <option value="clothing">👕 Clothing</option>
+                                <option value="accessories">👜 Accessories</option>
+                                <option value="furniture">🪑 Furniture</option>
+                                <option value="sports">⚽ Sports</option>
+                            </select>
+                        </div>
+                        <div class="price-range">
+                            <label for="price-min">Price Range:</label>
+                            <div class="price-inputs">
+                                <input type="number" id="price-min" placeholder="Min" min="0" aria-label="Minimum price">
+                                <span>to</span>
+                                <input type="number" id="price-max" placeholder="Max" min="0" aria-label="Maximum price">
+                            </div>
+                        </div>
+                        <button class="filter-btn" id="apply-filters">
+                            <i class="fas fa-filter"></i>
+                            Apply Filters
+                        </button>
+                        <button class="clear-filters-btn" id="clear-filters" style="display: none;">
+                            <i class="fas fa-times"></i>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Loading state for listings -->
+                <div id="listings-loading" class="loading-state" role="status" aria-label="Loading listings">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        <p>Loading amazing deals...</p>
+                    </div>
+                </div>
+                
+                <!-- Empty state -->
+                <div id="empty-state" class="empty-state" style="display: none;" role="status" aria-label="No listings found">
+                    <div class="empty-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>No listings found</h3>
+                    <p>Try adjusting your search or filters, or be the first to create a listing!</p>
+                    <button class="cta-button" onclick="window.location='create-listing.html'">
+                        <i class="fas fa-plus"></i>
+                        Create First Listing
+                    </button>
+                </div>
+                
+                <div class="cards-grid" id="feed-grid" role="grid" aria-label="Product listings grid">
+                    <!-- JS populates from Firestore -->
+                </div>
+                
+                <!-- Load more button -->
+                <div id="load-more-container" class="load-more-container" style="display: none;">
+                    <button class="load-more-btn" id="load-more">
+                        <i class="fas fa-plus"></i>
+                        Load More Listings
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Floating Action Button -->
+            <button class="fab" onclick="window.location='create-listing.html'" aria-label="Create new listing" title="Create new listing">
+                <i class="fas fa-plus"></i>
+                <span class="fab-text">Create Listing</span>
+            </button>
+            
+            <!-- Quick Actions Menu -->
+            <div class="quick-actions" id="quick-actions" style="display: none;">
+                <button class="quick-action-btn" onclick="window.location='create-listing.html'" title="Create listing">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button class="quick-action-btn" onclick="window.location='profile.html'" title="View profile">
+                    <i class="fas fa-user"></i>
+                </button>
+                <button class="quick-action-btn" id="toggle-filters" title="Toggle filters">
+                    <i class="fas fa-filter"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     
-    <main class="dashboard">
-        <section class="hero">
-            <h1>Your Feed</h1>
-            <p>Discover thrifted gems from campus sellers</p>
-        </section>
-        
-        <section class="feed">
-            <div class="feed-header">
-                <div class="section-tabs">
-                    <button class="tab-btn active">New Arrivals</button>
-                    <button class="tab-btn">Top Sellers</button>
-                </div>
-                <div class="category-menu">
-                    <label for="category-select">Category:</label>
-                    <select id="category-select">
-                        <option value="all">All</option>
-                        <option value="books">Books</option>
-                        <option value="uniforms">Uniforms</option>
-                        <option value="electronics">Electronics</option>
-                    </select>
-                </div>
-            </div>
-            <div class="cards-grid" id="feed-grid">
-                <!-- JS populates -->
-            </div>
-        </section>
-        
-        <!-- Floating Action Button for Mobile -->
-        <button class="fab" onclick="window.location='create-listing.html'">
-            <i class="fas fa-plus"></i> Create Listing
-        </button>
-    </main>
+    <!-- Your Firebase config -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/cloudinary-config.js"></script>
+    <script src="js/order-system.js"></script>
+    <script src="js/notifications-reviews.js"></script>
+    <script src="js/ratings-ui.js"></script>
+    <script src="js/chat-rating-integration.js"></script>
     <script src="js/dashboard.js"></script>
+    <script src="js/chat.js"></script>
 </body>
 </html>

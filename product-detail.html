@@ -3,78 +3,784 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dell 7850 - UniThrift</title>
+    <title>Product Details - UniThrift</title>
+    <meta name="description" content="View product details on UniThrift marketplace">
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/product.css">
+    <link rel="stylesheet" href="css/chat.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .loading-spinner {
+            text-align: center;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f0f0f0;
+            border-top: 4px solid #0038A8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Header Styles */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 70px;
+        }
+        
+        .logo {
+            width: 50px;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex: 1;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #0038A8;
+            background: rgba(0, 56, 168, 0.1);
+        }
+        
+        .search-bar {
+            flex: 1;
+            position: relative;
+            max-width: 350px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 3rem 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            background: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar input:focus {
+            border-color: #0038A8;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 56, 168, 0.1);
+        }
+        
+        .search-bar i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+        
+        .icons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            color: #2c3e50;
+            cursor: pointer;
+            padding: 0.75rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            position: relative;
+        }
+        
+        .icon-btn:hover {
+            color: #0038A8;
+            background: rgba(0, 56, 168, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Avatar Styles */
+        .avatar-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #0038A8;
+            background: #f0f0f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .avatar-circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 56, 168, 0.3);
+        }
+        
+        .avatar-initials {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0038A8, #002a7a);
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 2px solid #0038A8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .avatar-initials:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 56, 168, 0.3);
+        }
+        
+        /* Notification Styles */
+        .notification-badge {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #FCD116;
+            color: #2c3e50;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .notification-dropdown {
+            position: relative;
+        }
+
+        .notifications-panel {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -10px;
+            width: 360px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .notifications-header {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notifications-header h3 {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .mark-all-btn {
+            background: none;
+            border: none;
+            color: #f39c12;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .mark-all-btn:hover {
+            background: rgba(243, 156, 18, 0.1);
+        }
+
+        .notifications-list {
+            padding: 0.5rem;
+        }
+
+        .notification-item {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .notification-item:hover {
+            background: #f8f9fa;
+        }
+
+        .notification-item.unread {
+            background: #fff3e0;
+        }
+
+        .notification-item.unread:hover {
+            background: #ffe8cc;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f39c12;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        .notification-message {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .notification-time {
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        .notification-close {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            color: #999;
+            padding: 0.25rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .notification-item:hover .notification-close {
+            opacity: 1;
+        }
+
+        .empty-notifications {
+            padding: 2rem;
+            text-align: center;
+            color: #7f8c8d;
+        }
+
+        .empty-notifications i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        
+        /* Owner Actions Styling */
+        #owner-actions {
+            display: none !important;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            flex-direction: row;
+            width: 100%;
+        }
+        
+        #owner-actions.show {
+            display: flex !important;
+        }
+        
+        #owner-actions button {
+            flex: 1;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer !important;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            pointer-events: auto !important;
+            position: relative;
+            z-index: 10;
+            user-select: none;
+        }
+        
+        #owner-actions button:first-child {
+            background: #0038A8;
+            color: white;
+        }
+        
+        #owner-actions button:first-child:hover {
+            background: #002a7a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 56, 168, 0.3);
+        }
+        
+        #owner-actions button:last-child {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        #owner-actions button:last-child:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        #owner-actions button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* Share Button */
+        .share-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #0038A8, #002a7a);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 56, 168, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 56, 168, 0.4);
+        }
+        
+        /* Share Modal */
+        .share-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .share-modal.active {
+            display: flex;
+        }
+        
+        .share-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .share-content h3 {
+            margin: 0 0 1.5rem;
+            color: #2c3e50;
+        }
+        
+        .share-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .share-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #2c3e50;
+        }
+        
+        .share-option:hover {
+            border-color: #0038A8;
+            background: rgba(0, 56, 168, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        .share-option i {
+            font-size: 1.5rem;
+        }
+        
+        .share-option span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .share-link {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .share-link input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .share-link button {
+            padding: 0.75rem 1.5rem;
+            background: #0038A8;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .share-link button:hover {
+            background: #002a7a;
+        }
+        
+        /* Report Button */
+        .report-btn {
+            color: #e74c3c;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .report-btn:hover {
+            background: rgba(231, 76, 60, 0.1);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-wrap: wrap;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .search-bar {
+                order: 2;
+                width: 100%;
+                max-width: none;
+            }
+            
+            .icons {
+                order: 1;
+            }
+            
+            .share-btn {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+            }
+            
+            #owner-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Reusable Nav Snippet (unchanged—keeps the flow tight) -->
-    <header class="header">
-        <div class="nav">
-            <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
-            <nav class="nav-links">
-                <a href="dashboard.html">Dashboard</a>
-                <a href="profile.html">Profile</a>
-                <a href="about.html">About</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input type="text" id="search-input" placeholder="Search listings...">
-            </div>
-            <div class="icons">
-                <i class="fas fa-bell" id="notifications"></i>
-                <i class="fas fa-user" id="profile-link"></i>
-            </div>
+    <!-- Loading screen -->
+    <div id="loading-screen">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p style="color: #7f8c8d; margin-top: 1rem;">Loading product...</p>
         </div>
-    </header>
-    
-    <main class="product-container">
-        <div class="left-column">
-            <img class="active" data-image="main" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&h=600&fit=crop" alt="Dell 7850 Laptop">
-            <!-- Thumbs for swap -->
-            <div class="thumbs">
-                <img src="https://images.unsplash.com/photo-1497636142637-6c1a4e3a8e68?w=100&h=100&fit=crop" alt="Front view" data-image="https://images.unsplash.com/photo-1497636142637-6c1a4e3a8e68?w=800&h=600&fit=crop">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&h=100&fit=crop" alt="Side view" data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&h=600&fit=crop">
-                <img src="https://images.unsplash.com/photo-1498093442254-9a7a3f9b5f0f?w=100&h=100&fit=crop" alt="Keyboard closeup" data-image="https://images.unsplash.com/photo-1498093442254-9a7a3f9b5f0f?w=800&h=600&fit=crop">
-            </div>
-        </div>
-        
-        <div class="right-column">
-            <div class="product-description">
-                <span class="category">Electronics</span>
-                <h1>Dell 7850 Laptop</h1>
-                <p>Lightly used, i7 processor, 16GB RAM. Perfect for late-night coding sessions. Includes charger. Pickup at dorm C.</p>
-                <small class="date-listed">Listed on October 18, 2025</small>
-            </div>
-            
-            <!-- Seller Section (unchanged—trust anchor stays) -->
-            <div class="seller-section">
-                <div class="seller-info">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="Seller avatar" class="seller-avatar">
-                    <div class="seller-details">
-                        <h3>Sold by Mark Reynald Balatayo</h3>
-                        <div class="seller-rating">
-                            <div class="stars">
-                                <i class="fa fa-star checked"></i>
-                                <i class="fa fa-star checked"></i>
-                                <i class="fa fa-star checked"></i>
-                                <i class="fa fa-star checked"></i>
-                                <i class="fa fa-star"></i>
+    </div>
+
+    <!-- Main content (hidden until loaded) -->
+    <div id="main-content" style="display: none;">
+        <header class="header" role="banner">
+            <div class="nav">
+                <a href="dashboard.html" aria-label="UniThrift Home">
+                    <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
+                </a>
+                <nav class="nav-links" role="navigation" aria-label="Main navigation">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <div class="search-bar">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="text" id="search-input" placeholder="Search listings..." 
+                           aria-label="Search listings" autocomplete="off">
+                </div>
+                <div class="icons">
+                    <div class="notification-dropdown">
+                        <button class="icon-btn" id="notifications" aria-label="Notifications" title="Notifications">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notification-count" style="display: none;">0</span>
+                        </button>
+                        <!-- Notifications Panel -->
+                        <div class="notifications-panel" id="notifications-panel" style="display: none;">
+                            <div class="notifications-header">
+                                <h3>Notifications</h3>
+                                <button id="mark-all-read" class="mark-all-btn">
+                                    <i class="fas fa-check-double"></i> Mark all as read
+                                </button>
                             </div>
-                            <span>4.2/5 (12 transactions)</span>
+                            <div class="notifications-list" id="notifications-list">
+                                <!-- Notifications will be populated here -->
+                            </div>
                         </div>
                     </div>
+                    <button class="icon-btn" id="chat-link" aria-label="Messages" title="Messages">
+                        <i class="fas fa-comments"></i>
+                    </button>
+                    <button class="icon-btn" id="profile-link" aria-label="Profile" title="Profile">
+                        <img id="profile-avatar" class="avatar-circle" src="assets/images/logo.png" alt="Profile Avatar" style="display: none;">
+                        <div id="profile-initials" class="avatar-initials" style="display: none;">AB</div>
+                    </button>
+                    <button class="icon-btn" id="logout-btn" aria-label="Logout" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <main class="product-container" role="main">
+            <div class="left-column">
+                <img id="main-image" class="active" src="https://via.placeholder.com/800x600?text=Loading..." alt="Product image">
+                
+                <!-- Image thumbnails -->
+                <div class="thumbs" id="image-thumbs">
+                    <!-- JS populates thumbnails -->
                 </div>
             </div>
             
-            <div class="product-price">
-                <span>P4500</span>
-                <button class="buy-btn" onclick="initiateTransaction()">Contact Seller</button>
+            <div class="right-column">
+                <div class="product-description">
+                    <span class="category" id="category">Loading...</span>
+                    <h1 id="title">Loading product...</h1>
+                    <p id="description">Loading description...</p>
+                    <small class="date-listed" id="date-listed">Listed on...</small>
+                    <div style="margin-top: 1rem;">
+                        <span id="condition">Condition</span>
+                    </div>
+                </div>
+                
+                <!-- Seller Section -->
+                <div class="seller-section">
+                    <div class="seller-info">
+                        <img id="seller-avatar" 
+                             src="https://ui-avatars.com/api/?name=User&background=0038A8&color=fff&size=70" 
+                             alt="Seller avatar" 
+                             class="seller-avatar">
+                        <div class="seller-details">
+                            <h3 id="seller-name">Sold by...</h3>
+                            <div class="seller-rating">
+                                <span id="seller-email" style="color: #7f8c8d; font-size: 0.95rem;"></span>
+                            </div>
+                            <button class="report-btn" id="report-listing" style="margin-top: 0.5rem;">
+                                <i class="fas fa-flag"></i>
+                                Report Listing
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-price">
+                    <span id="price">₱0</span>
+                    <button class="buy-btn" id="contact-btn">
+                        <i class="fas fa-comments"></i> Chat with Seller
+                    </button>
+                    
+                    <!-- Edit/Delete buttons (only for owner) -->
+                    <div id="owner-actions">
+                        <button onclick="editListing()" aria-label="Edit listing">
+                            <i class="fas fa-edit"></i> Edit Listing
+                        </button>
+                        <button onclick="deleteListing()" aria-label="Delete listing">
+                            <i class="fas fa-trash"></i> Delete Listing
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- View counter and share -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 12px;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; color: #7f8c8d;">
+                        <i class="fas fa-eye" style="color: #0038A8;"></i>
+                        <span id="views">0</span> views
+                    </div>
+                    <button class="report-btn" onclick="openShareModal()" style="color: #0038A8;">
+                        <i class="fas fa-share-alt"></i>
+                        Share
+                    </button>
+                </div>
             </div>
+        </main>
+    </div>
+    
+    <!-- Share Modal -->
+    <div class="share-modal" id="share-modal">
+        <div class="share-content">
+            <h3>Share this listing</h3>
+            <div class="share-options">
+                <a href="#" class="share-option" id="share-facebook" target="_blank" rel="noopener">
+                    <i class="fab fa-facebook" style="color: #1877f2;"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="#" class="share-option" id="share-twitter" target="_blank" rel="noopener">
+                    <i class="fab fa-twitter" style="color: #1da1f2;"></i>
+                    <span>Twitter</span>
+                </a>
+                <a href="#" class="share-option" id="share-messenger" target="_blank" rel="noopener">
+                    <i class="fab fa-facebook-messenger" style="color: #0084ff;"></i>
+                    <span>Messenger</span>
+                </a>
+                <a href="#" class="share-option" id="share-whatsapp" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp" style="color: #25d366;"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="#" class="share-option" id="share-email">
+                    <i class="fas fa-envelope" style="color: #ea4335;"></i>
+                    <span>Email</span>
+                </a>
+                <button class="share-option" onclick="copyLink()">
+                    <i class="fas fa-link" style="color: #0038A8;"></i>
+                    <span>Copy Link</span>
+                </button>
+            </div>
+            <div class="share-link">
+                <input type="text" id="share-url" readonly>
+                <button onclick="copyLink()">Copy</button>
+            </div>
+            <button onclick="closeShareModal()" style="width: 100%; margin-top: 1rem; padding: 0.75rem; background: #e0e0e0; border: none; border-radius: 12px; cursor: pointer; font-weight: 600;">
+                Close
+            </button>
         </div>
-    </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Your Firebase config -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/cloudinary-config.js"></script>
+    <script src="js/order-system.js"></script>
+    <script src="js/notifications-reviews.js"></script>
+    <script src="js/ratings-ui.js"></script>
+    <script src="js/chat-rating-integration.js"></script>
+    
+    <!-- Chat functionality (MUST load before product.js) -->
+    <script src="js/chat.js"></script>
+    
+    <!-- Product detail logic -->
     <script src="js/product.js"></script>
 </body>
 </html>

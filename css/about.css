@@ -1,3 +1,16 @@
+:root {
+    --primary: #0038A8;
+    --primary-dark: #002a7a;
+    --primary-light: #3b6fd8;
+    --accent: #FCD116;
+    --red: #e74c3c;
+    --text: #2c3e50;
+    --text-light: #7f8c8d;
+    --bg: #f8f9fa;
+    --bg-light: #ffffff;
+    --shadow: 0 8px 32px rgba(0,0,0,0.10);
+}
+
 .about-container {
     max-width: 1100px;
     margin: 0 auto;
@@ -7,21 +20,33 @@
 .hero {
     text-align: center;
     padding: 4rem 2rem;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg-light) 100%);
     border-radius: 24px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow);
     margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden; /* Ensure pseudo-element is clipped inside the rounded corners */
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    /* no border-radius here, let parent clip corners */
 }
 
 .hero h1 {
-    color: #2c3e50;
+    color: var(--primary);
     font-size: clamp(2.5rem, 6vw, 4rem);
     margin-bottom: 1rem;
     font-weight: 700;
 }
 
 .hero p {
-    color: #7f8c8d;
+    color: var(--text-light);
     font-size: 1.25rem;
     max-width: 600px;
     margin: 0 auto;
@@ -41,14 +66,14 @@
 }
 
 .mission-card h2 {
-    color: #2c3e50;
+    color: var(--primary);
     font-size: 2.5rem;
     margin-bottom: 1.5rem;
     font-weight: 600;
 }
 
 .mission-card p {
-    color: #5a6c7d;
+    color: var(--text-light);
     font-size: 1.2rem;
     line-height: 1.7;
     margin-bottom: 2rem;
@@ -70,8 +95,16 @@
 
 .stat i {
     font-size: 2.5rem;
-    color: #27ae60;
     margin-bottom: 0.5rem;
+}
+.stat:nth-child(1) i {
+    color: var(--primary); /* blue */
+}
+.stat:nth-child(2) i {
+    color: var(--accent); /* yellow */
+}
+.stat:nth-child(3) i {
+    color: var(--red); /* red */
 }
 
 .stat span {
@@ -86,7 +119,7 @@
 }
 
 .features h2 {
-    color: #2c3e50;
+    color: var(--primary);
     font-size: 2.5rem;
     text-align: center;
     margin-bottom: 3rem;
@@ -115,12 +148,23 @@
 
 .feature-card i {
     font-size: 3rem;
-    color: #27ae60;
     margin-bottom: 1rem;
+}
+.features-grid .feature-card:nth-child(1) i {
+    color: var(--primary); /* verified (blue) */
+}
+.features-grid .feature-card:nth-child(2) i {
+    color: var(--accent); /* fast listing (yellow) */
+}
+.features-grid .feature-card:nth-child(3) i {
+    color: var(--primary); /* smart search (blue) */
+}
+.features-grid .feature-card:nth-child(4) i {
+    color: var(--red); /* chat/haggle (red) */
 }
 
 .feature-card h3 {
-    color: #2c3e50;
+    color: var(--primary);
     font-size: 1.5rem;
     margin-bottom: 1rem;
     font-weight: 600;
@@ -135,27 +179,27 @@
 .cta {
     text-align: center;
     padding: 3rem 2rem;
-    background: #f8f9fa;
+    background: var(--bg);
     border-radius: 20px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .cta h2 {
-    color: #2c3e50;
+    color: var(--primary);
     font-size: 2.5rem;
     margin-bottom: 1rem;
     font-weight: 600;
 }
 
 .cta p {
-    color: #7f8c8d;
+    color: var(--text-light);
     font-size: 1.2rem;
     margin-bottom: 2rem;
 }
 
 .cta-btn {
     padding: 1rem 2.5rem;
-    background: #27ae60;
+    background: var(--primary);
     color: white;
     border: none;
     border-radius: 12px;
@@ -165,12 +209,12 @@
     transition: all 0.3s ease;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    box-shadow: 0 4px 20px rgba(0, 56, 168, 0.18);
 }
-
 .cta-btn:hover {
-    background: #219a52;
+    background: var(--primary-dark);
     transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+    box-shadow: 0 6px 20px rgba(0,56,168,0.3);
 }
 
 /* Responsive */

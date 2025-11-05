@@ -9,59 +9,220 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <!-- Reusable Nav Snippet (Tuned for Create Context) -->
-    <header class="header">
-        <div class="nav">
-            <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
-            <nav class="nav-links">
-                <a href="dashboard.html">Dashboard</a>
-                <a href="about.html">About</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-            <div class="search-bar">
-                <i class="fas fa-search"></i>
-                <input type="text" id="search-input" placeholder="Search your listings...">
-            </div>
-            <div class="icons">
-                <i class="fas fa-bell" id="notifications"></i>
-                <i class="fas fa-user" id="profile-link"></i>
-            </div>
+    <!-- Loading screen while checking auth -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
         </div>
-    </header>
+    </div>
+
+    <!-- Main content (hidden until auth verified) -->
+    <div id="main-content" style="display: none;">
+        <header class="header">
+            <div class="nav">
+                <img src="assets/images/logo.png" alt="UniThrift Logo" class="logo">
+                <nav class="nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search your listings...">
+                </div>
+                <div class="icons">
+                    <i class="fas fa-bell" id="notifications"></i>
+                    <i class="fas fa-user" id="profile-link"></i>
+                    <i class="fas fa-sign-out-alt" id="logout-btn" title="Logout"></i>
+                </div>
+            </div>
+        </header>
+        
+        <main class="create-container">
+            <div class="create-header">
+                <h1>Create a Listing</h1>
+                <p class="create-subtitle">Share your items with fellow students</p>
+            </div>
+
+            <!-- Progress indicator -->
+            <div class="progress-indicator">
+                <div class="progress-step active" data-step="1">
+                    <i class="fas fa-edit"></i>
+                    <span>Details</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <i class="fas fa-image"></i>
+                    <span>Images</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <i class="fas fa-check"></i>
+                    <span>Review</span>
+                </div>
+            </div>
+
+            <!-- Success/Error Messages -->
+            <div id="message-container" class="message-container" style="display: none;">
+                <div id="message" class="message"></div>
+            </div>
+
+            <form id="listing-form" novalidate>
+                <!-- Step 1: Basic Details -->
+                <div class="form-step active" data-step="1">
+                    <h2>Item Details</h2>
+                    
+                    <div class="input-group">
+                        <label for="title">Item Title *</label>
+                        <input type="text" id="title" placeholder="e.g., Calculus Textbook" required maxlength="100">
+                        <div class="input-feedback" id="title-feedback"></div>
+                        <small class="char-count"><span id="title-count">0</span>/100</small>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="">Select a category</option>
+                            <option value="books">📚 Books & Textbooks</option>
+                            <option value="uniforms">👔 Uniforms & Clothing</option>
+                            <option value="electronics">💻 Electronics & Gadgets</option>
+                            <option value="furniture">🪑 Furniture & Home</option>
+                            <option value="sports">⚽ Sports & Fitness</option>
+                            <option value="accessories">🎒 Accessories & Bags</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                        <div class="input-feedback" id="category-feedback"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="condition">Condition *</label>
+                        <select id="condition" required>
+                            <option value="">Select condition</option>
+                            <option value="brand-new">🆕 Brand New</option>
+                            <option value="like-new">✨ Like New</option>
+                            <option value="good">👍 Good</option>
+                            <option value="fair">⚠️ Fair</option>
+                            <option value="poor">🔧 Poor</option>
+                        </select>
+                        <div class="input-feedback" id="condition-feedback"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="price">Price (₱) *</label>
+                        <div class="price-input-container">
+                            <span class="currency-symbol">₱</span>
+                            <input type="number" id="price" placeholder="0" min="0" step="1" required>
+                        </div>
+                        <div class="input-feedback" id="price-feedback"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" rows="5" placeholder="Describe the item's condition, any defects, pickup location, etc..." required maxlength="1000"></textarea>
+                        <div class="input-feedback" id="description-feedback"></div>
+                        <small class="char-count"><span id="description-count">0</span>/1000</small>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn-secondary" id="save-draft-btn">
+                            <i class="fas fa-save"></i> Save Draft
+                        </button>
+                        <button type="button" class="btn-primary" id="next-step-btn">
+                            Next: Images <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Images -->
+                <div class="form-step" data-step="2">
+                    <h2>Add Images</h2>
+                    <p class="step-description">Upload up to 5 images to showcase your item</p>
+                    
+                    <div class="image-upload-area" id="image-upload-area">
+                        <div class="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload images or drag & drop</p>
+                            <small>Max 5 images, 5MB each. JPG, PNG, WebP supported</small>
+                        </div>
+                        <input type="file" id="images" accept="image/jpeg,image/png,image/webp" multiple>
+                    </div>
+                    
+                    <div id="image-preview" class="image-preview"></div>
+                    
+                    <div class="image-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Photo Tips:</h4>
+                        <ul>
+                            <li>Take photos in good lighting</li>
+                            <li>Show different angles of the item</li>
+                            <li>Include any defects or wear</li>
+                            <li>Make sure the item is clean and presentable</li>
+                        </ul>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn-secondary" id="prev-step-btn">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn-primary" id="next-step-2-btn">
+                            Next: Review <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Review -->
+                <div class="form-step" data-step="3">
+                    <h2>Review Your Listing</h2>
+                    <p class="step-description">Check all details before posting</p>
+                    
+                    <div class="review-container">
+                        <div class="review-item">
+                            <h4>Item Title</h4>
+                            <p id="review-title"></p>
+                        </div>
+                        
+                        <div class="review-item">
+                            <h4>Category & Condition</h4>
+                            <p id="review-category-condition"></p>
+                        </div>
+                        
+                        <div class="review-item">
+                            <h4>Price</h4>
+                            <p id="review-price"></p>
+                        </div>
+                        
+                        <div class="review-item">
+                            <h4>Description</h4>
+                            <p id="review-description"></p>
+                        </div>
+                        
+                        <div class="review-item">
+                            <h4>Images</h4>
+                            <div id="review-images" class="review-images"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-navigation">
+                        <button type="button" class="btn-secondary" id="prev-step-2-btn">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn-primary submit-btn" id="submit-btn">
+                            <i class="fas fa-plus"></i> Post Listing
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     
-    <main class="create-container">
-        <h1>Create a Listing</h1>
-        <form id="listing-form">
-            <div class="input-group">
-                <label for="title">Item Title</label>
-                <input type="text" id="title" placeholder="e.g., Calculus Textbook" required>
-            </div>
-            <div class="input-group">
-                <label for="category">Category</label>
-                <select id="category" required>
-                    <option value="">Select</option>
-                    <option>Books</option>
-                    <option>Uniforms</option>
-                    <option>Electronics</option>
-                </select>
-            </div>
-            <div class="input-group">
-                <label for="price">Price</label>
-                <input type="number" id="price" placeholder="$0" required>
-            </div>
-            <div class="input-group">
-                <label for="description">Description</label>
-                <textarea id="description" placeholder="Condition, details, pickup location..." required></textarea>
-            </div>
-            <div class="input-group">
-                <label for="images">Upload Images</label>
-                <input type="file" id="images" accept="image/*" multiple>
-                <div id="image-preview"></div>
-            </div>
-            <!-- Messenger handle removed per request -->
-            <button type="submit" class="submit-btn">Post Listing</button>
-        </form>
-    </main>
+    <!-- Your configs -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/cloudinary-config.js"></script>
+    
+    <!-- Create listing logic -->
     <script src="js/create.js"></script>
 </body>
 </html>

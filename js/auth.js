@@ -1,23 +1,73 @@
-// Existing login handler (unchanged—keeps it modular)
-document.getElementById('login-form')?.addEventListener('submit', (e) => {
+
+
+// ===== LOGIN HANDLER =====
+document.getElementById('login-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = document.getElementById('email').value;
-    if (email.includes('@universityofbohol.edu.ph')) {  // Or your uni domain
-        alert('Auth success! Redirecting to dashboard...');
-        window.location = 'dashboard.html';
-    } else {
-        alert('Uni email required!');
+    
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const submitBtn = e.target.querySelector('.submit-btn');
+    
+    // Validate university email
+    if (!email.includes('@universityofbohol.edu.ph')) {
+        alert('Please use your University of Bohol email!');
+        return;
+    }
+    
+    // Show loading state
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in...';
+    
+    try {
+        // Sign in with Firebase Auth
+        const userCredential = await auth.signInWithEmailAndPassword(email, password);
+        const user = userCredential.user;
+        
+        window.location.href = 'dashboard.html';
+        
+    } catch (error) {
+        console.error('Login error:', error);
+        
+        // User-friendly error messages
+        let errorMessage = 'Login failed. Please try again.';
+        
+        switch (error.code) {
+            case 'auth/user-not-found':
+                errorMessage = 'No account found with this email. Sign up first!';
+                break;
+            case 'auth/wrong-password':
+                errorMessage = 'Incorrect password. Try again!';
+                break;
+            case 'auth/invalid-email':
+                errorMessage = 'Invalid email format!';
+                break;
+            case 'auth/user-disabled':
+                errorMessage = 'This account has been disabled.';
+                break;
+            case 'auth/too-many-requests':
+                errorMessage = 'Too many attempts. Try again later.';
+                break;
+        }
+        
+        alert(errorMessage);
+        
+    } finally {
+        // Reset button
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign In';
     }
 });
 
-// New signup handler
-document.getElementById('signup-form')?.addEventListener('submit', (e) => {
+
+// ===== SIGNUP HANDLER =====
+document.getElementById('signup-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
     const confirmPassword = document.getElementById('confirm-password').value;
+    const submitBtn = e.target.querySelector('.submit-btn');
     
     // Validation
     if (!name || !email || !password || !confirmPassword) {
@@ -30,7 +80,7 @@ document.getElementById('signup-form')?.addEventListener('submit', (e) => {
         return;
     }
     
-    if (!email.includes('@youruni.edu')) {  // Uni domain check
+    if (!email.includes('@universityofbohol.edu.ph')) {
         alert('Uni email only—keep it campus-fresh!');
         return;
     }
@@ -40,15 +90,87 @@ document.getElementById('signup-form')?.addEventListener('submit', (e) => {
         return;
     }
     
-    // Stub success (store mock user in localStorage for session)
-    localStorage.setItem('user', JSON.stringify({ name, email }));
-    alert(`Welcome aboard, ${name}! Redirecting to dashboard...`);
-    window.location = 'dashboard.html';  // Or 'profile.html' for personal touch
+    // Show loading state
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Creating account...';
+    
+    try {
+        // Create user with Firebase Auth
+        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+        const user = userCredential.user;
+        
+        // Update display name
+        await user.updateProfile({
+            displayName: name
+        });
+        
+        // Store additional user info in Firestore
+        await db.collection('users').doc(user.uid).set({
+            name: name,
+            email: email,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            university: 'University of Bohol'
+        });
+        
+        console.log('Signup successful:', user.email);
+        alert(`Welcome aboard, ${name}! Redirecting to dashboard...`);
+        window.location.href = 'dashboard.html';
+        
+    } catch (error) {
+        console.error('Signup error:', error);
+        
+        // User-friendly error messages
+        let errorMessage = 'Signup failed. Please try again.';
+        
+        switch (error.code) {
+            case 'auth/email-already-in-use':
+                errorMessage = 'This email is already registered. Try logging in!';
+                break;
+            case 'auth/invalid-email':
+                errorMessage = 'Invalid email format!';
+                break;
+            case 'auth/weak-password':
+                errorMessage = 'Password is too weak. Use at least 6 characters!';
+                break;
+            case 'auth/operation-not-allowed':
+                errorMessage = 'Email/password signup is not enabled. Contact support.';
+                break;
+        }
+        
+        alert(errorMessage);
+        
+    } finally {
+        // Reset button
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Create Account';
+    }
 });
 
-// OAuth stub (shared)
+
+// ===== GOOGLE OAUTH (OPTIONAL - for future) =====
 document.querySelectorAll('.oauth-btn')?.forEach(btn => {
-    btn.addEventListener('click', () => {
-        alert('Google signup stub—coming soon! (For now, use the form)');
+    btn.addEventListener('click', async () => {
+        try {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            const result = await auth.signInWithPopup(provider);
+            
+            // Store user in Firestore if new
+            const userDoc = await db.collection('users').doc(result.user.uid).get();
+            if (!userDoc.exists) {
+                await db.collection('users').doc(result.user.uid).set({
+                    name: result.user.displayName,
+                    email: result.user.email,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    university: 'University of Bohol'
+                });
+            }
+            
+            alert('Google sign-in successful!');
+            window.location.href = 'dashboard.html';
+            
+        } catch (error) {
+            console.error('Google sign-in error:', error);
+            alert('Google sign-in failed. Try again!');
+        }
     });
 });

@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/profile.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 </head>
 <body>
     <!-- Reusable Header (as-is, but placeholder tuned) -->
@@ -25,55 +30,72 @@
             <div class="icons">
                 <i class="fas fa-bell" id="notifications"></i>
                 <a href="profile.html" aria-label="My Profile">
-        <i class="fas fa-user" id="profile-link"></i>
-    </a>
-</div>
+                    <i class="fas fa-user" id="profile-link"></i>
+                </a>
+                <button class="logout-icon-btn" onclick="logout()" aria-label="Logout" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
         </div>
     </header>
     
     <main class="profile">
         <section class="profile-header">
-    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Profile Pic" class="avatar" id="profile-avatar">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Profile Pic" class="avatar" id="profile-avatar" style="display: none;">
+    <div class="avatar-placeholder" id="avatar-placeholder">
+        <i class="fas fa-user"></i>
+    </div>
     <div class="user-info">
-        <h1 id="profile-name">Lex Cloribel</h1>
-        <p id="profile-email">lex@universityofbohol.edu</p>
-        <p id="profile-bio" class="profile-bio">Thrift boss | 8 sales strong</p> <!-- New: Bio under email -->
+        <h1 id="profile-name">Welcome!</h1>
+        <p id="profile-email">Setting up your profile...</p>
+        <p id="profile-bio" class="profile-bio">No bio yet</p>
         <div class="owner-actions">
             <button class="edit-btn" id="edit-profile-btn">Edit Profile</button>
-            <button class="logout-btn" onclick="logout()">Logout</button>
         </div>
     </div>
     <div class="ratings-summary">
-        <h2 id="profile-rating">Your Rating: 4.2/5</h2>
+        <h2 id="profile-rating">No rating yet</h2>
         <div class="stars" id="profile-stars">
-            <i class="fa fa-star checked"></i>
-            <i class="fa fa-star checked"></i>
-            <i class="fa fa-star checked"></i>
-            <i class="fa fa-star checked"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
             <i class="fa fa-star"></i>
         </div>
-        <p>12 reviews | 8 sales | 4 purchases</p>
+        <p id="profile-stats">No activity yet</p>
     </div>
 </section>
         
         <section class="reviews">
             <h2 id="reviews-header">Your Reviews</h2>
             <div class="reviews-list" id="reviews-list">
-                <!-- JS populates -->
+                <div class="no-reviews-message">
+                    <i class="fas fa-comment-slash"></i>
+                    <p>No reviews yet</p>
+                    <small>Reviews will appear here once you start trading</small>
+                </div>
             </div>
         </section>
 
         <section class="my-listings">
             <h2 id="listings-header">My Active Listings</h2>
             <div class="cards-grid" id="listings-grid">
-                <!-- JS populates -->
+                <div class="no-listings-message">
+                    <i class="fas fa-box-open"></i>
+                    <p>No listings yet</p>
+                    <small>Start selling by creating your first listing</small>
+                </div>
             </div>
         </section>
 
         <section class="my-orders">
             <h2 id="orders-header">My Orders</h2>
             <div class="cards-grid" id="orders-grid">
-                <!-- JS populates -->
+                <div class="no-orders-message">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>No orders yet</p>
+                    <small>Your purchase and sale history will appear here</small>
+                </div>
             </div>
         </section>
 
@@ -101,9 +123,29 @@
                     <div class="form-group">
                         <label for="editStatus">Status</label>
                         <select id="editStatus" name="status" required>
-                            <option value="Active">Active</option>
-                            <option value="Pending">Pending</option>
-                            <option value="Sold">Sold</option>
+                            <option value="available">Available</option>
+                            <option value="pending">Pending</option>
+                            <option value="sold">Sold</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategory">Category</label>
+                        <select id="editCategory" name="category" required>
+                            <option value="textbooks">Textbooks</option>
+                            <option value="uniforms">Uniforms</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCondition">Condition</label>
+                        <select id="editCondition" name="condition" required>
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="fair">Fair</option>
+                            <option value="poor">Poor</option>
                         </select>
                     </div>
                     <div class="form-actions">
@@ -135,6 +177,11 @@
                         <textarea id="profileBio" name="bio" rows="3"></textarea>
                     </div>
                     <div class="form-group">
+                        <label for="profilePassword">New Password (Optional)</label>
+                        <input type="password" id="profilePassword" name="password" placeholder="Leave blank to keep current password">
+                        <small>Enter a new password to change it, or leave blank to keep current password</small>
+                    </div>
+                    <div class="form-group">
                         <label for="profileAvatar">Profile Picture</label>
                         <div class="profile-pic-upload">
                             <img id="profileAvatarPreview" src="" alt="Current Picture" class="avatar-preview">
@@ -151,6 +198,12 @@
             </div>
         </div>
     </main>
+    
+    <script src="js/firebase-config.js"></script>
+    <script src="js/cloudinary-config.js"></script>
+    <script src="js/order-system.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/notifications-reviews.js"></script>
     <script src="js/profile.js"></script>
 </body>
 </html>

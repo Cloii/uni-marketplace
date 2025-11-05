@@ -6,6 +6,10 @@
     <title>Login - UniThrift</title>
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <main class="auth-container">
@@ -14,7 +18,6 @@
             <h1>Welcome Back</h1>
             <p>Sign in with your uni email to start thrifting.</p>
             
-           
             <form id="login-form">
                 <div class="input-group">
                     <label for="email">University Email</label>
@@ -27,9 +30,20 @@
                 <button type="submit" class="submit-btn">Sign In</button>
             </form>
             
-            <p class="signup-link">New here? <a href="signup.html">Create Account</a></p> <!-- Stub to signup variant -->
+            <p class="signup-link">New here? <a href="signup.html">Create Account</a></p>
         </div>
     </main>
+
+    <!-- Firebase SDKs - Load BEFORE your scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    
+    <!-- Your Firebase config (loads first) -->
+    <script src="js/firebase-config.js"></script>
+    
+    <!-- Your auth logic -->
     <script src="js/auth.js"></script>
 </body>
 </html>
