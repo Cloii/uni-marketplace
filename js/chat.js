@@ -6,14 +6,18 @@ let pinnedOrderActionsBar = false;
 let currentUser = null;
 
 // Auth listener
+// Auth listener
 if (auth) {
     auth.onAuthStateChanged(user => {
         currentUser = user;
         window.currentUser = user; // Make globally available
         if (user) {
             console.log('User signed in:', user.uid);
-            loadChats();
-            listenToChats();
+            // Small delay to ensure Firestore is ready
+            setTimeout(() => {
+                loadChats();
+                listenToChats();
+            }, 100);
         } else {
             console.log('No user signed in');
             if (unsubscribeChats) unsubscribeChats();
@@ -21,8 +25,8 @@ if (auth) {
     });
 } else {
     currentUser = { uid: 'mockUser', displayName: 'You', email: 'mock@example.com' };
+    console.warn('No auth available - using mock user');
 }
-
 // DOM Ready
 document.addEventListener('DOMContentLoaded', () => {
     console.log('DOM loaded - wiring chat icon');
@@ -1269,6 +1273,7 @@ async function createOrGetChat(otherUserId, otherUserName, otherUserAvatar) {
     if (!db || !currentUser) return null;
     
     try {
+        // Check for existing chat between these two users
         const existingChat = await db.collection('chats')
             .where('participants', 'array-contains', currentUser.uid)
             .get();
@@ -1277,25 +1282,41 @@ async function createOrGetChat(otherUserId, otherUserName, otherUserAvatar) {
         for (const doc of existingChat.docs) {
             const data = doc.data();
             if (!data.participants.includes(otherUserId)) continue;
+            
+            // If archived by current user, unarchive it
             if (data.archivedBy && data.archivedBy[currentUser.uid]) {
+                await doc.ref.update({
+                    [`archivedBy.${currentUser.uid}`]: firebase.firestore.FieldValue.delete(),
+                    lastMessageTime: firebase.firestore.FieldValue.serverTimestamp()
+                });
                 archivedFound = true;
+            }
+            
+            // If archived by other user, we'll create a new chat
+            if (data.archivedBy && data.archivedBy[otherUserId]) {
                 continue;
             }
+            
             return doc.id;
         }
         
+        // Get current user data
         const currentUserDoc = await db.collection('users').doc(currentUser.uid).get();
         const currentUserData = currentUserDoc.data();
+        
+        // Get other user data to ensure we have the latest info
+        const otherUserDoc = await db.collection('users').doc(otherUserId).get();
+        const otherUserData = otherUserDoc.data();
         
         const chatData = {
             participants: [currentUser.uid, otherUserId],
             participantNames: {
                 [currentUser.uid]: currentUserData?.name || 'User',
-                [otherUserId]: otherUserName
+                [otherUserId]: otherUserData?.name || otherUserName
             },
             participantAvatars: {
                 [currentUser.uid]: currentUserData?.avatar || null,
-                [otherUserId]: otherUserAvatar || null
+                [otherUserId]: otherUserData?.avatar || otherUserAvatar || null
             },
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             lastMessage: '',
@@ -1308,6 +1329,7 @@ async function createOrGetChat(otherUserId, otherUserName, otherUserAvatar) {
         };
         
         const newChat = await db.collection('chats').add(chatData);
+        console.log('Created new chat:', newChat.id);
         return newChat.id;
     } catch (error) {
         console.error('Error creating/getting chat:', error);
