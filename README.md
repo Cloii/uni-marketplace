@@ -68,9 +68,9 @@ auth.signInWithEmailAndPassword(email, password)
 uni-marketplace/
 ├── assets/
 │   ├── images/
-│   │   └── logo.png
-│   └── styles/
-│       └── global.css
+│      └── logo.png
+│   
+│     
 ├── css/
 │   ├── about.css
 │   ├── auth.css
