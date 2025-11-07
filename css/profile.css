@@ -680,26 +680,181 @@ body {
 
 /* Responsive: Prioritize mobile flow */
 @media (max-width: 768px) {
-    .profile { padding: 0.5rem; }
+    .profile { 
+        padding: 0.75rem 0.5rem; 
+    }
     .profile-header { 
         flex-direction: column; 
         text-align: center; 
         gap: 1.5rem; 
-        padding: 1.5rem;
+        padding: 1.5rem 1rem;
+        margin-bottom: 2rem;
     }
-    .ratings-summary { text-align: center; }
-    .review-card { flex-direction: column; text-align: center; padding: 1.5rem; }
+    .avatar, .avatar-placeholder {
+        width: 100px;
+        height: 100px;
+    }
+    .user-info h1 {
+        font-size: 1.75rem;
+    }
+    .user-info p {
+        font-size: 1rem;
+    }
+    .ratings-summary { 
+        text-align: center; 
+        min-width: auto;
+    }
+    .ratings-summary h2 {
+        font-size: 1.25rem;
+    }
+    .stars {
+        justify-content: center;
+    }
+    .review-card { 
+        flex-direction: column; 
+        text-align: center; 
+        padding: 1.25rem; 
+        gap: 1rem;
+    }
+    .review-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 1rem;
+        margin: 0 auto;
+    }
     .my-listings .cards-grid,
-    .my-orders .cards-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-    .owner-actions { justify-content: center; flex-wrap: wrap; }
-    .toast { width: 95%; font-size: 0.9rem; padding: 0.75rem 1rem; }
-    .counterparty-info { text-align: center; }
-    .my-listings .card-actions {
-        gap: 0.75rem; /* Extra space for thumbs */
+    .my-orders .cards-grid { 
+        grid-template-columns: 1fr; 
+        gap: 1.25rem; 
     }
-    .modal-content { margin: 5% auto; width: 95%; }
-    .modal .form-actions { flex-direction: column; }
-    body { padding-top: 10px; } /* Tighter buffer on mobile */
+    .my-listings h2,
+    .my-orders h2,
+    .reviews h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .owner-actions { 
+        justify-content: center; 
+        flex-wrap: wrap; 
+        gap: 0.75rem;
+    }
+    .edit-btn {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.9rem;
+    }
+    .toast { 
+        width: 95%; 
+        font-size: 0.85rem; 
+        padding: 0.75rem 1rem; 
+        max-width: none;
+    }
+    .counterparty-info { 
+        text-align: center; 
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+    .my-listings .card-actions {
+        gap: 0.75rem;
+    }
+    .my-listings .card button,
+    .my-orders .card button {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+    }
+    .modal-content { 
+        margin: 5% auto; 
+        width: 95%; 
+        max-width: none;
+    }
+    .modal-header {
+        padding: 1.25rem;
+    }
+    .modal-header h2 {
+        font-size: 1.25rem;
+    }
+    .modal form {
+        padding: 1.25rem;
+    }
+    .modal .form-actions { 
+        flex-direction: column; 
+        gap: 0.75rem;
+    }
+    .modal .save-btn,
+    .modal .cancel-btn {
+        width: 100%;
+        padding: 0.75rem;
+    }
+    body { 
+        padding-top: 10px; 
+    }
+    .nav {
+        flex-wrap: wrap;
+        padding: 0.75rem 1rem;
+        gap: 0.75rem;
+        min-height: auto;
+    }
+    .logo {
+        width: 40px;
+    }
+    .nav-links {
+        order: 4;
+        width: 100%;
+        justify-content: center;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border-light);
+        gap: 0.75rem;
+    }
+    .nav-link {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    .search-bar {
+        order: 3;
+        width: 100%;
+        max-width: none;
+        margin: 0.5rem 0;
+    }
+    .search-bar input {
+        padding: 0.65rem 2.5rem 0.65rem 1rem;
+        font-size: 0.9rem;
+    }
+    .icons {
+        order: 2;
+        gap: 0.5rem;
+        margin-left: auto;
+    }
+    .icon-btn {
+        padding: 0.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    .profile {
+        padding: 0.5rem 0.25rem;
+    }
+    .profile-header {
+        padding: 1.25rem 0.75rem;
+    }
+    .avatar, .avatar-placeholder {
+        width: 80px;
+        height: 80px;
+    }
+    .user-info h1 {
+        font-size: 1.5rem;
+    }
+    .review-card {
+        padding: 1rem;
+    }
+    .my-listings .cards-grid,
+    .my-orders .cards-grid {
+        gap: 1rem;
+    }
+    .modal-content {
+        margin: 2% auto;
+        width: 98%;
+    }
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {

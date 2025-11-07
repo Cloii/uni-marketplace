@@ -460,56 +460,126 @@
 @media (max-width: 768px) {
     .product-container { 
         grid-template-columns: 1fr; 
-        gap: 2rem; 
-        padding: 1rem;
+        gap: 1.5rem; 
+        padding: 1rem 0.75rem;
         margin: 1rem auto;
     }
     
+    .left-column {
+        gap: 1rem;
+    }
+    
     .left-column img { 
-        height: 350px; 
+        height: 300px; 
+        border-radius: var(--radius);
     }
     
     .thumbs { 
-        justify-content: center; 
-        flex-wrap: wrap; 
+        justify-content: flex-start; 
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.5rem;
+    }
+    
+    .thumbs::-webkit-scrollbar {
+        display: none;
     }
     
     .thumbs img {
-        width: 70px;
-        height: 70px;
+        width: 65px;
+        height: 65px;
+        flex-shrink: 0;
     }
     
     .product-description,
     .seller-section,
     .product-price {
-        padding: 1.5rem;
+        padding: 1.25rem 1rem;
     }
     
     .product-description h1 {
         font-size: 1.5rem;
+        line-height: 1.3;
+    }
+    
+    .product-description p {
+        font-size: 0.95rem;
     }
     
     .product-price span {
-        font-size: 2.5rem;
+        font-size: 2rem;
     }
     
     .buy-btn {
-        padding: 1rem 2rem;
-        font-size: 1rem;
+        width: 100%;
+        padding: 0.875rem 1.5rem;
+        font-size: 0.95rem;
+        justify-content: center;
     }
     
     .seller-info { 
         flex-direction: column; 
-        text-align: center; 
+        text-align: center;
+        gap: 1rem;
     }
     
     .seller-avatar {
-        width: 80px;
-        height: 80px;
+        width: 70px;
+        height: 70px;
+        margin: 0 auto;
+    }
+    
+    .seller-details h3 {
+        font-size: 1.1rem;
     }
     
     #owner-actions {
         flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    #owner-actions button {
+        width: 100%;
+        padding: 0.875rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-container {
+        padding: 0.75rem 0.5rem;
+        gap: 1.25rem;
+    }
+    
+    .left-column img {
+        height: 250px;
+    }
+    
+    .thumbs img {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .product-description,
+    .seller-section,
+    .product-price {
+        padding: 1rem 0.75rem;
+    }
+    
+    .product-description h1 {
+        font-size: 1.25rem;
+    }
+    
+    .product-price span {
+        font-size: 1.75rem;
+    }
+    
+    .seller-avatar {
+        width: 60px;
+        height: 60px;
     }
 }
 

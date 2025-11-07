@@ -134,17 +134,20 @@ function injectChatStyles() {
             }
             .chat-search i {
                 position: absolute;
-                left: 12px;
+                left: 14px;
                 top: 50%;
                 transform: translateY(-50%);
                 color: #7f8c8d;
+                z-index: 1;
+                pointer-events: none;
             }
             .chat-search input {
                 width: 100%;
-                padding: 8px 12px 8px 36px;
+                padding: 8px 12px 8px 40px;
                 border: 1px solid #ddd;
                 border-radius: 6px;
                 font-size: 14px;
+                box-sizing: border-box;
             }
             .chat-list { 
                 list-style: none; 
@@ -185,7 +188,8 @@ function injectChatStyles() {
                 align-items: center; 
                 justify-content: center; 
                 color: white; 
-                font-size: 18px; 
+                font-size: 18px;
+                flex-shrink: 0;
             }
             .chat-item-content { 
                 flex: 1; 
@@ -607,14 +611,45 @@ function injectChatStyles() {
             }
             
             @media (max-width: 800px) { 
-                .chat-sidebar { 
-                    display: none; 
-                } 
                 .chat-modal-content { 
                     width: 100%; 
                     height: 100%; 
                     border-radius: 0; 
-                } 
+                }
+                .chat-container {
+                    flex-direction: column;
+                }
+                .chat-sidebar { 
+                    width: 100%;
+                    height: auto;
+                    max-height: 40%;
+                    border-right: none;
+                    border-bottom: 1px solid #f0f0f0;
+                }
+                .chat-main {
+                    flex: 1;
+                    min-height: 0;
+                }
+                .chat-header h2 {
+                    font-size: 16px;
+                }
+                .chat-header-avatar {
+                    width: 36px;
+                    height: 36px;
+                }
+                .message {
+                    max-width: 85%;
+                }
+                .order-card-message {
+                    max-width: 95%;
+                }
+                .chat-input {
+                    padding: 10px 12px;
+                }
+                .chat-input input[type="text"] {
+                    font-size: 14px;
+                    padding: 8px 10px;
+                }
             }
         `;
         document.head.appendChild(chatStyles);
@@ -773,7 +808,10 @@ function listenToChats() {
             const chats = [];
             snapshot.forEach(doc => {
                 const data = doc.data();
+                // Filter out deleted/archived conversations
                 if (data.archivedBy && data.archivedBy[currentUser.uid]) return;
+                // Skip if last message indicates deletion
+                if (data.lastMessage === 'Conversation deleted') return;
                 const otherUserId = data.participants.find(p => p !== currentUser.uid);
                 chats.push({
                     id: doc.id,
@@ -805,12 +843,30 @@ async function loadChats() {
                 .get();
             
             const userRatingsPromises = new Map();
+            const userAvatarPromises = new Map();
             const chats = [];
             
             snapshot.forEach(doc => {
                 const data = doc.data();
+                // Filter out deleted/archived conversations
                 if (data.archivedBy && data.archivedBy[currentUser.uid]) return;
+                // Skip if last message indicates deletion
+                if (data.lastMessage === 'Conversation deleted') return;
                 const otherUserId = data.participants.find(p => p !== currentUser.uid);
+                
+                // Get user avatar if not in chat data
+                let otherUserAvatar = data.participantAvatars?.[otherUserId];
+                if (!otherUserAvatar && otherUserId && !userAvatarPromises.has(otherUserId)) {
+                    userAvatarPromises.set(otherUserId, db.collection('users').doc(otherUserId).get()
+                        .then(userDoc => {
+                            if (userDoc.exists) {
+                                return userDoc.data().avatar || null;
+                            }
+                            return null;
+                        })
+                        .catch(() => null)
+                    );
+                }
                 
                 // Get user ratings
                 if (!userRatingsPromises.has(otherUserId)) {
@@ -836,13 +892,25 @@ async function loadChats() {
                     id: doc.id,
                     otherUserId: otherUserId,
                     otherUserName: data.participantNames?.[otherUserId] || 'User',
-                    otherUserAvatar: data.participantAvatars?.[otherUserId],
+                    otherUserAvatar: otherUserAvatar,
+                    avatarPromise: userAvatarPromises.get(otherUserId),
                     lastMessage: data.lastMessage || '',
                     lastMessageTime: data.lastMessageTime,
                     unreadCount: data.unreadCount?.[currentUser.uid] || 0,
                     ratingPromise: userRatingsPromises.get(otherUserId)
                 });
             });
+            
+            // Wait for all avatar data and update chat objects
+            await Promise.all(chats.map(async chat => {
+                if (chat.avatarPromise && !chat.otherUserAvatar) {
+                    const avatar = await chat.avatarPromise;
+                    if (avatar) {
+                        chat.otherUserAvatar = avatar;
+                    }
+                    delete chat.avatarPromise;
+                }
+            }));
             
             // Wait for all rating data and update chat objects
             await Promise.all(chats.map(async chat => {
@@ -897,11 +965,16 @@ function renderChatList(chats) {
         li.dataset.chatId = chat.id;
 
         const timeAgo = getTimeAgo(chat.lastMessageTime);
+        const firstLetter = chat.otherUserName ? chat.otherUserName.charAt(0).toUpperCase() : '?';
         let avatar = '';
         if (chat.otherUserAvatar) {
-            avatar = `<img src="${chat.otherUserAvatar}" alt="${chat.otherUserName}" class="chat-avatar">`;
+            // Add error handler to fallback to placeholder if image fails to load
+            avatar = `<div style="position:relative;width:44px;height:44px;">
+                <img src="${chat.otherUserAvatar}" alt="${chat.otherUserName}" class="chat-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="chat-avatar-placeholder" style="display:none;position:absolute;top:0;left:0;"><span style="font-size:18px;font-weight:600;">${firstLetter}</span></div>
+            </div>`;
         } else {
-            avatar = `<div class="chat-avatar-placeholder"><i class="fa-solid fa-user"></i></div>`;
+            avatar = `<div class="chat-avatar-placeholder"><span style="font-size:18px;font-weight:600;">${firstLetter}</span></div>`;
         }
 
         li.innerHTML = `
@@ -963,10 +1036,35 @@ async function selectChat(chatId, chatName, avatar) {
 
     const header = document.querySelector('.chat-header h2');
     let avatarUrl = avatar || null;
+    
+    // Try to get avatar from selected item
     if (!avatarUrl && selectedItem) {
         const img = selectedItem.querySelector('.chat-avatar');
         avatarUrl = img ? img.src : null;
     }
+    
+    // If still no avatar, try to fetch from Firestore
+    if (!avatarUrl && db && currentUser) {
+        try {
+            const chatDoc = await db.collection('chats').doc(chatId).get();
+            if (chatDoc.exists) {
+                const chatData = chatDoc.data();
+                const otherUserId = chatData.participants.find(p => p !== currentUser.uid);
+                avatarUrl = chatData.participantAvatars?.[otherUserId] || null;
+                
+                // If still no avatar, try fetching from user document
+                if (!avatarUrl && otherUserId) {
+                    const userDoc = await db.collection('users').doc(otherUserId).get();
+                    if (userDoc.exists) {
+                        avatarUrl = userDoc.data().avatar || null;
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching avatar:', error);
+        }
+    }
+    
     window.currentChatOtherAvatar = avatarUrl || null;
 
     if (header) {
@@ -1023,6 +1121,28 @@ function loadMessages(chatId) {
     }
 
     if (db && currentUser) {
+        // First, fetch chat data to get participant avatars
+        db.collection('chats').doc(chatId).get().then(chatDoc => {
+            if (chatDoc.exists) {
+                const chatData = chatDoc.data();
+                const otherUserId = chatData.participants.find(p => p !== currentUser.uid);
+                const otherUserAvatar = chatData.participantAvatars?.[otherUserId];
+                if (otherUserAvatar) {
+                    window.currentChatOtherAvatar = otherUserAvatar;
+                } else if (otherUserId) {
+                    // Try to fetch from user document
+                    db.collection('users').doc(otherUserId).get().then(userDoc => {
+                        if (userDoc.exists) {
+                            const userData = userDoc.data();
+                            if (userData.avatar) {
+                                window.currentChatOtherAvatar = userData.avatar;
+                            }
+                        }
+                    }).catch(console.error);
+                }
+            }
+        }).catch(console.error);
+        
         unsubscribeMessages = db.collection('chats').doc(chatId).collection('messages')
             .orderBy('timestamp', 'asc')
             .onSnapshot(snapshot => {
@@ -1100,8 +1220,24 @@ function appendMessage(msg, container) {
         const timeStr = time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         
         if (msg.senderId && msg.senderId !== currentUser.uid) {
-            const avatarUrl = window.currentChatOtherAvatar || msg.senderAvatar || '';
-            const avatarHtml = avatarUrl ? `<img src="${avatarUrl}" class="chat-msg-avatar" alt="avatar">` : `<div style="width:36px"></div>`;
+            // Get avatar from multiple sources
+            let avatarUrl = window.currentChatOtherAvatar || msg.senderAvatar || '';
+            
+            // If still no avatar, try to get from chat data
+            if (!avatarUrl && db && currentChatId) {
+                try {
+                    // This is async but we're in a sync context, so we'll fetch it separately
+                    // For now, use placeholder if no avatar
+                } catch (e) {
+                    console.error('Error getting avatar:', e);
+                }
+            }
+            
+            // Use placeholder if no avatar found
+            const avatarHtml = avatarUrl ? 
+                `<img src="${avatarUrl}" class="chat-msg-avatar" alt="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.marginLeft='0';">` : 
+                `<div class="chat-msg-avatar" style="width:36px;height:36px;border-radius:8px;background:#0038A8;display:flex;align-items:center;justify-content:center;color:white;font-size:14px;"><i class="fa-solid fa-user"></i></div>`;
+            
             div.innerHTML = `
                 ${avatarHtml}
                 <div>
@@ -1269,7 +1405,7 @@ async function sendMessage() {
 }
 
 // Create or get chat
-async function createOrGetChat(otherUserId, otherUserName, otherUserAvatar) {
+async function createOrGetChat(otherUserId, otherUserName, otherUserAvatar, listingId = null) {
     if (!db || !currentUser) return null;
     
     try {
@@ -1283,13 +1419,9 @@ async function createOrGetChat(otherUserId, otherUserName, otherUserAvatar) {
             const data = doc.data();
             if (!data.participants.includes(otherUserId)) continue;
             
-            // If archived by current user, unarchive it
+            // Skip if archived by current user (deleted conversations)
             if (data.archivedBy && data.archivedBy[currentUser.uid]) {
-                await doc.ref.update({
-                    [`archivedBy.${currentUser.uid}`]: firebase.firestore.FieldValue.delete(),
-                    lastMessageTime: firebase.firestore.FieldValue.serverTimestamp()
-                });
-                archivedFound = true;
+                continue;
             }
             
             // If archived by other user, we'll create a new chat
@@ -1297,6 +1429,20 @@ async function createOrGetChat(otherUserId, otherUserName, otherUserAvatar) {
                 continue;
             }
             
+            // If listingId is provided, check if this chat is for a different listing
+            // Create separate conversations for different products
+            if (listingId && data.listingId) {
+                // If this chat is for a different listing, create a new one
+                if (data.listingId !== listingId) {
+                    continue; // Skip this chat, create new one below
+                }
+            } else if (listingId && !data.listingId) {
+                // If we're starting a new product conversation but found an old general chat
+                // Create a new chat for this specific product
+                continue;
+            }
+            
+            // Found matching chat (same participants and same listing if specified)
             return doc.id;
         }
         
@@ -1328,8 +1474,13 @@ async function createOrGetChat(otherUserId, otherUserName, otherUserAvatar) {
             createdAfterArchived: archivedFound || false
         };
         
+        // Add listingId if provided (for product-specific conversations)
+        if (listingId) {
+            chatData.listingId = listingId;
+        }
+        
         const newChat = await db.collection('chats').add(chatData);
-        console.log('Created new chat:', newChat.id);
+        console.log('Created new chat:', newChat.id, listingId ? `for listing ${listingId}` : '');
         return newChat.id;
     } catch (error) {
         console.error('Error creating/getting chat:', error);
@@ -1350,7 +1501,8 @@ window.startChatFromListing = async function(listingId, sellerId, sellerName, se
     }
     
     try {
-        const chatId = await createOrGetChat(sellerId, sellerName, sellerAvatar);
+        // Pass listingId to create separate conversations for different products
+        const chatId = await createOrGetChat(sellerId, sellerName, sellerAvatar, listingId);
         toggleChatModal();
         
         setTimeout(() => {
