@@ -1,0 +1,34 @@
+{
+  "rewrites": [
+    {
+      "source": "/dashboard",
+      "destination": "/dashboard.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/signup",
+      "destination": "/signup.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/profile.html"
+    },
+    {
+      "source": "/create-listing",
+      "destination": "/create-listing.html"
+    },
+    {
+      "source": "/product-detail",
+      "destination": "/product-detail.html"
+    }
+  ],
+  "cleanUrls": true
+}
+
